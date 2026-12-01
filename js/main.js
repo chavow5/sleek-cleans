@@ -1,5 +1,5 @@
 /**
- * Sleek Window Cleaning - Interactive Scripts
+ * Sleek Cleans - Interactive Scripts
  * Handles mobile drawer, 3D flip cards, 3-step process tab switcher,
  * accordion toggles, and instant quote calculator.
  */
@@ -185,16 +185,18 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         openQuoteModal(service);
       } else {
-        // If modal backdrop is not present on subpage, allow default link or navigate to root quote section
-        if (btn.getAttribute('href') === '#quote') {
+        // Subpage without quote modal: redirect cleanly to home and auto-open quote calculator
+        const href = btn.getAttribute('href') || '';
+        if (href === '#quote' || href.endsWith('index.html#quote')) {
           e.preventDefault();
-          const depth = (window.location.pathname.split('/').length - 2);
-          let rootPrefix = '';
-          for (let i = 0; i < depth; i++) {
-            rootPrefix += '../';
-          }
-          if (!rootPrefix) rootPrefix = './';
-          window.location.href = rootPrefix + 'index.html#quote';
+          const params = new URLSearchParams();
+          params.set('openQuote', '1');
+          if (service) params.set('service', service);
+          const homeLink = document.querySelector('.nav-brand');
+          const homeUrl = window.location.protocol === 'file:'
+            ? (homeLink ? homeLink.getAttribute('href') : './index.html')
+            : '/';
+          window.location.href = `${homeUrl}?${params.toString()}#quote`;
         }
       }
     });
@@ -372,6 +374,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (windowPaneSelect) windowPaneSelect.addEventListener('change', calculateEstimate);
   if (solarPanelSelect) solarPanelSelect.addEventListener('change', calculateEstimate);
 
+  // Auto-open Quote Modal if arriving from a subpage via ?openQuote=1 or #quote
+  if (modalBackdrop) {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('openQuote') === '1' || window.location.hash === '#quote') {
+      const preselectedService = urlParams.get('service');
+      openQuoteModal(preselectedService);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+  }
+
   const printableModalBackdrop = document.getElementById('printableEstimateModalBackdrop');
   const closePrintableModalBtn = document.getElementById('closePrintableModal');
   const triggerPrintBtn = document.getElementById('triggerPrintBtn');
@@ -420,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function buildWhatsAppMessage(q) {
-    if (!q) return 'Hello! I would like to request an estimate with Sleek Clean.';
+    if (!q) return 'Hello! I would like to request an estimate with Sleek Cleans.';
     let msg = `✨ *NEW ESTIMATE REQUEST - SLEEK CLEAN™*\n\n`;
     msg += `📋 *Quote ID:* ${q.quoteId}\n`;
     msg += `📅 *Date:* ${q.issueDate}\n\n`;
@@ -447,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
     msg += `\n💰 *Total Estimated Investment:* ${q.totalAmount}\n`;
     msg += `⏱️ *Estimated Duration:* ${q.duration}\n\n`;
     msg += `📄 *PDF Estimate:* Prepared and downloaded.\n\n`;
-    msg += `Hello Sleek Clean! I just generated this estimate on your website and would like to confirm and schedule my service.`;
+    msg += `Hello Sleek Cleans! I just generated this estimate on your website and would like to confirm and schedule my service.`;
     return msg;
   }
 
@@ -1277,7 +1291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 9.5 WhatsApp Message for Christmas Quotes
   function buildChristmasWhatsAppMessage(q) {
-    if (!q) return 'Hello Sleek Clean! I would like to request a Christmas Light Installation quote.';
+    if (!q) return 'Hello Sleek Cleans! I would like to request a Christmas Light Installation quote.';
     let msg = `🎄 *NEW CHRISTMAS LIGHT INSTALLATION LEAD - SLEEK CLEAN™*\n\n`;
     msg += `📋 *Quote ID:* ${q.quoteId}\n`;
     msg += `📅 *Date:* ${q.issueDate}\n\n`;
@@ -1296,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (q.specialNotes) msg += `• *Notes:* ${q.specialNotes}\n`;
     msg += `\n🎁 *Special Offer:* 50% OFF Early Bird + Free Takedown & Storage!\n`;
     msg += `💰 *Estimated Investment:* ${q.totalAmount}\n\n`;
-    msg += `Hello Sleek Clean! I just generated this Christmas lighting estimate on your website and would like to lock in my 50% Early Bird spot!`;
+    msg += `Hello Sleek Cleans! I just generated this Christmas lighting estimate on your website and would like to lock in my 50% Early Bird spot!`;
     return msg;
   }
 

@@ -3,7 +3,7 @@
   <!-- Level 1: Home -->
   <url>
     <loc>https://sleekcleans.com/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,43 +11,49 @@
   <!-- Level 2: Service Silos & Work Portfolio (Pillar Pages) -->
   <url>
     <loc>https://sleekcleans.com/gallery/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/window-cleaning/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/roof-cleaning/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/pressure-washing/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/paver-sealing/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/gutter-cleaning/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/solar-panel-cleaning/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/christmas-lights/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -55,49 +61,73 @@
   <!-- Level 3: Location Clusters (City Landings) -->
   <url>
     <loc>https://sleekcleans.com/window-cleaning/tampa/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/window-cleaning/st-petersburg/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/window-cleaning/clearwater/</loc>
-    <lastmod>2025-08-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sleekcleans.com/window-cleaning/brandon/</loc>
-    <lastmod>2025-08-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sleekcleans.com/window-cleaning/oldsmar/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/window-cleaning/palm-harbor/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/window-cleaning/oldsmar/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/window-cleaning/wesley-chapel/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/window-cleaning/dunedin/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sleekcleans.com/window-cleaning/safety-harbor/</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/window-cleaning/seminole/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/window-cleaning/pinellas-park/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/window-cleaning/land-o-lakes/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sleekcleans.com/window-cleaning/brandon/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

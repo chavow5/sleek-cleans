@@ -2618,7 +2618,7 @@ h1, h2, h3, h4, h5, h6 {
    MEGA MENU & SILO ARCHITECTURE STYLES
    ========================================================================== */
 .dropdown-menu.mega-menu {
-  min-width: 920px;
+  min-width: 980px;
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   padding: 0;
@@ -2633,7 +2633,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .mega-menu-container {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.1fr;
+  grid-template-columns: 0.95fr 1.35fr 1fr;
   background: var(--color-white);
 }
 
@@ -2675,6 +2675,23 @@ h1, h2, h3, h4, h5, h6 {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.mega-menu-list.mega-menu-areas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+
+.mega-menu-list.mega-menu-areas-grid .mega-menu-item {
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  gap: 6px;
+}
+
+.mega-menu-list.mega-menu-areas-grid .badge-tag {
+  font-size: 0.62rem;
+  padding: 2px 6px;
 }
 
 .mega-menu-item {
@@ -2807,6 +2824,10 @@ h1, h2, h3, h4, h5, h6 {
   }
   
   .mega-menu-container {
+    grid-template-columns: 1fr;
+  }
+
+  .mega-menu-list.mega-menu-areas-grid {
     grid-template-columns: 1fr;
   }
   

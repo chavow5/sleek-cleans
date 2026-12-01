@@ -129,7 +129,7 @@ export default async function handler(req, res) {
           </div>
           <div class="body-content">
             <p style="font-size: 16px; margin-top: 0;">Hi <strong>${customerName}</strong>,</p>
-            <p style="line-height: 1.6; color: #334155;">Thank you for requesting a Christmas Light Installation quote with <strong>Sleek Window Cleaning & Holiday Lighting</strong>! We've reserved your early bird spot for the 2026 holiday season in the Tampa Bay area.</p>
+            <p style="line-height: 1.6; color: #334155;">Thank you for requesting a Christmas Light Installation quote with <strong>Sleek Cleans & Holiday Lighting</strong>! We've reserved your early bird spot for the 2026 holiday season in the Tampa Bay area.</p>
             
             <div class="meta-card">
               <div class="meta-item">Customer:<strong>${customerName}</strong></div>
@@ -163,12 +163,12 @@ export default async function handler(req, res) {
             </div>
 
             <div class="disclaimer">
-              <strong>Please Note:</strong> This preliminary quote is prepared by Sleek Window Cleaning LLC. We provide complete turnkey commercial-grade lighting systems and do not install pre-owned customer lights for safety and electrical compliance. Final pricing is confirmed upon on-site visual assessment.
+              <strong>Please Note:</strong> This preliminary quote is prepared by Sleek Cleans LLC. We provide complete turnkey commercial-grade lighting systems and do not install pre-owned customer lights for safety and electrical compliance. Final pricing is confirmed upon on-site visual assessment.
             </div>
           </div>
           <div class="footer">
-            © 2026 Sleek Window Cleaning & Holiday Lighting LLC • 126 Woodlake Wynde, Oldsmar, FL 34677<br>
-            Phone: (727) 269-9002 • Web: www.sleekwindowcleaning.com
+            © 2026 Sleek Cleans & Holiday Lighting LLC • 126 Woodlake Wynde, Oldsmar, FL 34677<br>
+            Phone: (727) 269-9002 • Web: www.sleekcleans.com
           </div>
         </div>
       </body>
@@ -222,8 +222,8 @@ export default async function handler(req, res) {
       </html>
     `;
   } else {
-    senderName = 'Sleek Window Cleaning';
-    customerSubject = `Your Instant Estimate Summary - Sleek Window Cleaning (${quoteId})`;
+    senderName = 'Sleek Cleans';
+    customerSubject = `Your Instant Estimate Summary - Sleek Cleans (${quoteId})`;
     ownerSubject = `🔥 New Estimate Lead: ${customerName} (${totalAmount}) - ${quoteId}`;
 
     // Build service table HTML for standard cleaning
@@ -275,12 +275,12 @@ export default async function handler(req, res) {
       <body>
         <div class="container">
           <div class="header">
-            <img src="https://sleekcleans.com/assets/images/logos/Sleek_Logo_Main-white.svg" alt="Sleek Window Cleaning" height="38" style="display: block; margin: 0 auto 10px auto; max-width: 220px;">
+            <img src="https://sleekcleans.com/assets/images/logos/Sleek_Logo_Main-white.svg" alt="Sleek Cleans" height="38" style="display: block; margin: 0 auto 10px auto; max-width: 220px;">
             <p style="margin: 0; color: #94a3b8; font-size: 14px;">Instant Estimate Summary • Reference ${quoteId}</p>
           </div>
           <div class="body-content">
             <p style="font-size: 16px; margin-top: 0;">Hi <strong>${customerName}</strong>,</p>
-            <p style="line-height: 1.6; color: #475569;">Thank you for requesting an estimate with <strong>Sleek Window Cleaning</strong>! Here is the summary of your instant estimate for services in the Tampa Bay area.</p>
+            <p style="line-height: 1.6; color: #475569;">Thank you for requesting an estimate with <strong>Sleek Cleans</strong>! Here is the summary of your instant estimate for services in the Tampa Bay area.</p>
             
             <div class="meta-card">
               <div class="meta-item">Customer:<strong>${customerName}</strong></div>
@@ -315,12 +315,12 @@ export default async function handler(req, res) {
             </div>
 
             <div class="disclaimer">
-              <strong>Please Note:</strong> This document is a preliminary cost estimate prepared by Sleek Window Cleaning LLC. Estimated duration and pricing are approximations based on property specifications provided online. Final pricing and service scope are subject to on-site visual inspection and confirmation.
+              <strong>Please Note:</strong> This document is a preliminary cost estimate prepared by Sleek Cleans LLC. Estimated duration and pricing are approximations based on property specifications provided online. Final pricing and service scope are subject to on-site visual inspection and confirmation.
             </div>
           </div>
           <div class="footer">
-            © 2026 Sleek Window Cleaning LLC • 126 Woodlake Wynde, Oldsmar, FL 34677<br>
-            Phone: (727) 269-9002 • Web: www.sleekwindowcleaning.com
+            © 2026 Sleek Cleans LLC • 126 Woodlake Wynde, Oldsmar, FL 34677<br>
+            Phone: (727) 269-9002 • Web: www.sleekcleans.com
           </div>
         </div>
       </body>
