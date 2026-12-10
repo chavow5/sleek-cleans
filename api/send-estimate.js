@@ -154,7 +154,7 @@ export default async function handler(req, res) {
               <span class="early-bird-pill">🎁 50% OFF EARLY BIRD SPECIAL APPLIED</span>
               <div class="total-label" style="margin-top: 10px;">Estimated Holiday Investment</div>
               <div class="total-price">${totalAmount}</div>
-              <div style="font-size: 13px; color: #475569;">+ FREE Takedown & Climate-Controlled Storage (Deal Ends December 1st)</div>
+              <div style="font-size: 13px; color: #475569;">+ FREE Takedown & Climate-Controlled Storage (Deal Ends December 25th)</div>
             </div>
 
             <div style="text-align: center;">
@@ -213,7 +213,7 @@ export default async function handler(req, res) {
 
           <div class="total-highlight">
             Estimated Investment: ${totalAmount}<br>
-            <span style="font-size: 13px; color: #15803d; font-weight: normal;">50% Early Bird Special Applied (Ends Dec 1st)</span>
+            <span style="font-size: 13px; color: #15803d; font-weight: normal;">50% Early Bird Special Applied (Ends Dec 25th)</span>
           </div>
 
           <p style="font-size: 13px; color: #64748b; margin-top: 16px;">The complete Christmas Estimate PDF is attached to this email.</p>

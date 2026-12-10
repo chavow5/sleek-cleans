@@ -303,6 +303,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-container {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -4277,6 +4279,118 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0px !important;
   }
 }
+
+/* ==========================================================================
+   SEASONAL CHRISTMAS EFFECTS (ACTIVE THROUGH DEC 25, OFF DEC 26)
+   ========================================================================== */
+html.christmas-season-ended .holiday-offer-callout,
+html.christmas-season-ended .holiday-countdown-box,
+html.christmas-season-ended .btn-christmas-hero,
+html.christmas-season-ended .holiday-promo-only {
+  display: none !important;
+}
+
+html.christmas-season .topbar {
+  border-top: 3px solid #dc2626;
+}
+
+html.christmas-season .navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.navbar-holiday-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.navbar-holiday-lights svg {
+  width: 100%;
+  height: 20px;
+  display: block;
+}
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2500;
+  contain: strict;
+}
+
+.christmas-snow::before,
+.christmas-snow::after {
+  content: "";
+  position: absolute;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+/* Distant ultra-fine flakes (soft white-to-ice gradient for dark and light sections) */
+.christmas-snow::before {
+  inset: -380px -16px 0 -16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='380' viewBox='0 0 520 380'%3E%3Cdefs%3E%3CradialGradient id='sf'%3E%3Cstop offset='0%25' stop-color='%23ddf3fd'/%3E%3Cstop offset='60%25' stop-color='%2397d4f2' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%236ec2ea' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23sf)'%3E%3Ccircle cx='42' cy='54' r='1.7' opacity='0.75'/%3E%3Ccircle cx='164' cy='28' r='1.35' opacity='0.65'/%3E%3Ccircle cx='298' cy='96' r='1.85' opacity='0.78'/%3E%3Ccircle cx='446' cy='62' r='1.45' opacity='0.68'/%3E%3Ccircle cx='108' cy='214' r='1.6' opacity='0.72'/%3E%3Ccircle cx='236' cy='268' r='1.3' opacity='0.62'/%3E%3Ccircle cx='382' cy='202' r='1.75' opacity='0.74'/%3E%3Ccircle cx='478' cy='326' r='1.5' opacity='0.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 520px 380px;
+  animation: christmas-snow-far 19s linear -5s infinite;
+}
+
+/* Closer small flakes on a coprime tile size & duration to prevent visible tiling */
+.christmas-snow::after {
+  inset: -470px -22px 0 -22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='610' height='470' viewBox='0 0 610 470'%3E%3Cdefs%3E%3CradialGradient id='sn'%3E%3Cstop offset='0%25' stop-color='%23e4f5fe'/%3E%3Cstop offset='55%25' stop-color='%239ad6f3' stop-opacity='0.94'/%3E%3Cstop offset='85%25' stop-color='%2368bfe9' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2368bfe9' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23sn)'%3E%3Ccircle cx='74' cy='82' r='2.6' opacity='0.92'/%3E%3Ccircle cx='248' cy='46' r='2.15' opacity='0.82'/%3E%3Ccircle cx='418' cy='134' r='2.85' opacity='0.95'/%3E%3Ccircle cx='556' cy='78' r='2.25' opacity='0.84'/%3E%3Ccircle cx='158' cy='292' r='2.45' opacity='0.88'/%3E%3Ccircle cx='344' cy='356' r='2.1' opacity='0.8'/%3E%3Ccircle cx='504' cy='318' r='2.7' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 610px 470px;
+  animation: christmas-snow-near 13s linear -2s infinite;
+}
+
+@keyframes christmas-snow-far {
+  0%     { transform: translate3d(0, 0, 0); }
+  12.5%  { transform: translate3d(-7px, 47.5px, 0); }
+  25%    { transform: translate3d(-10px, 95px, 0); }
+  37.5%  { transform: translate3d(-7px, 142.5px, 0); }
+  50%    { transform: translate3d(0, 190px, 0); }
+  62.5%  { transform: translate3d(7px, 237.5px, 0); }
+  75%    { transform: translate3d(10px, 285px, 0); }
+  87.5%  { transform: translate3d(7px, 332.5px, 0); }
+  100%   { transform: translate3d(0, 380px, 0); }
+}
+
+@keyframes christmas-snow-near {
+  0%     { transform: translate3d(0, 0, 0); }
+  12.5%  { transform: translate3d(11px, 58.75px, 0); }
+  25%    { transform: translate3d(16px, 117.5px, 0); }
+  37.5%  { transform: translate3d(11px, 176.25px, 0); }
+  50%    { transform: translate3d(0, 235px, 0); }
+  62.5%  { transform: translate3d(-11px, 293.75px, 0); }
+  75%    { transform: translate3d(-16px, 352.5px, 0); }
+  87.5%  { transform: translate3d(-11px, 411.25px, 0); }
+  100%   { transform: translate3d(0, 470px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow {
+    display: none;
+  }
+  .christmas-snow::before,
+  .christmas-snow::after,
+  .navbar-holiday-lights [class^="bulb-"] {
+    animation: none;
+  }
+}
+
+@media print {
+  .christmas-snow,
+  .navbar-holiday-lights {
+    display: none !important;
+  }
+}
+
 
 
 

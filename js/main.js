@@ -4,6 +4,20 @@
  * accordion toggles, and instant quote calculator.
  */
 
+function isChristmasSeasonActive(now = new Date()) {
+  // Active through December 25 (23:59:59 local time); turns off on December 26
+  return now.getMonth() === 11 && now.getDate() <= 25;
+}
+
+function applyChristmasSeasonRootClass(now = new Date()) {
+  const active = isChristmasSeasonActive(now);
+  document.documentElement.classList.toggle('christmas-season', active);
+  document.documentElement.classList.toggle('christmas-season-ended', !active);
+  return active;
+}
+
+applyChristmasSeasonRootClass();
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Menu Toggle
   const menuToggle = document.getElementById('menuToggle');
@@ -1119,7 +1133,87 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. CHRISTMAS LIGHT INSTALLATION & HOLIDAY QUOTE SYSTEM
   // ==========================================================================
 
-  // 9.1 Real-Time Countdown Timer to December 1st
+  // 9.1 Real-Time Countdown Timer to December 25th & Seasonal Christmas Effects
+  let holidayCountdownIntervalId = null;
+  let seasonCutoffTimeoutId = null;
+
+  function deactivateChristmasSeason() {
+    applyChristmasSeasonRootClass(new Date(2000, 11, 26));
+    const lights = document.querySelector('.navbar-holiday-lights');
+    if (lights) lights.remove();
+    const snowOverlay = document.getElementById('christmasSnow');
+    if (snowOverlay) snowOverlay.remove();
+    if (holidayCountdownIntervalId !== null) {
+      clearInterval(holidayCountdownIntervalId);
+      holidayCountdownIntervalId = null;
+    }
+    if (seasonCutoffTimeoutId !== null) {
+      clearTimeout(seasonCutoffTimeoutId);
+      seasonCutoffTimeoutId = null;
+    }
+  }
+
+  function injectNavbarHolidayLights() {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar || navbar.querySelector('.navbar-holiday-lights')) return;
+
+    const bulbPalette = ['bulb-red', 'bulb-gold', 'bulb-green', 'bulb-white', 'bulb-blue'];
+    const viewWidth = 1440;
+    const step = 48;
+    let wirePath = 'M0,2';
+    let bulbsMarkup = '';
+
+    for (let x = 0, i = 0; x < viewWidth; x += step, i += 1) {
+      const midX = x + step / 2;
+      const nextX = x + step;
+      const bulbClass = bulbPalette[i % bulbPalette.length];
+      wirePath += ` Q${midX},11 ${nextX},2`;
+      bulbsMarkup += `<rect x="${midX - 2}" y="5" width="4" height="3" rx="1" fill="#06252D" />`;
+      bulbsMarkup += `<ellipse cx="${midX}" cy="11.5" rx="3.2" ry="4.5" class="${bulbClass}" />`;
+    }
+
+    const lightsEl = document.createElement('div');
+    lightsEl.className = 'navbar-holiday-lights';
+    lightsEl.setAttribute('aria-hidden', 'true');
+    lightsEl.innerHTML = `<svg viewBox="0 0 ${viewWidth} 20" preserveAspectRatio="none"><path d="${wirePath}" stroke="#06252D" stroke-width="1.6" fill="none" opacity="0.85" />${bulbsMarkup}</svg>`;
+    navbar.appendChild(lightsEl);
+  }
+
+  function startChristmasSnowfall() {
+    if (document.getElementById('christmasSnow')) return;
+    const reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotionQuery && reducedMotionQuery.matches) return;
+
+    const snowOverlay = document.createElement('div');
+    snowOverlay.id = 'christmasSnow';
+    snowOverlay.className = 'christmas-snow';
+    snowOverlay.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(snowOverlay);
+  }
+
+  function initChristmasSeason() {
+    const now = new Date();
+    if (!applyChristmasSeasonRootClass(now)) {
+      deactivateChristmasSeason();
+      return;
+    }
+
+    injectNavbarHolidayLights();
+    startChristmasSnowfall();
+
+    // Schedule automatic removal at the exact start of December 26 (00:00:00)
+    const dec26Start = new Date(now.getFullYear(), 11, 26, 0, 0, 0, 0);
+    const msUntilCutoff = dec26Start.getTime() - now.getTime();
+    if (msUntilCutoff > 0 && msUntilCutoff <= 2147483647) {
+      seasonCutoffTimeoutId = setTimeout(() => {
+        if (!isChristmasSeasonActive()) {
+          deactivateChristmasSeason();
+        }
+      }, msUntilCutoff);
+    }
+  }
+  initChristmasSeason();
+
   function initHolidayCountdown() {
     const daysEl = document.getElementById('holidayDays');
     const hoursEl = document.getElementById('holidayHours');
@@ -1130,16 +1224,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateTimer() {
       const now = new Date();
-      let targetYear = now.getFullYear();
-      // Target is December 1st, 23:59:59
-      let targetDate = new Date(targetYear, 11, 1, 23, 59, 59);
-
-      // If current date has passed Dec 1st, count down to next year's Dec 1st
-      if (now.getTime() > targetDate.getTime()) {
-        targetDate = new Date(targetYear + 1, 11, 1, 23, 59, 59);
+      if (!isChristmasSeasonActive(now)) {
+        deactivateChristmasSeason();
+        return;
       }
 
+      // Target is December 25th, 23:59:59 of the current year
+      const targetDate = new Date(now.getFullYear(), 11, 25, 23, 59, 59);
       const diff = targetDate.getTime() - now.getTime();
+
       if (diff <= 0) {
         daysEl.textContent = '00';
         hoursEl.textContent = '00';
@@ -1160,7 +1253,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     updateTimer();
-    setInterval(updateTimer, 1000);
+    if (isChristmasSeasonActive()) {
+      holidayCountdownIntervalId = setInterval(updateTimer, 1000);
+    }
   }
   initHolidayCountdown();
 
